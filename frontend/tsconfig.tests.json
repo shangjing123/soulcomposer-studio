@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "module": "CommonJS", "moduleResolution": "Node", "noEmit": false, "incremental": false, "outDir": "../output/unit-tests", "rootDir": "./src", "plugins": [] },
+  "include": ["src/tests/*.test.ts"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+# Hybrid Demucs, local inference. On Linux choose the matching CPU wheels when desired.
+torch==2.8.0
+torchaudio==2.8.0

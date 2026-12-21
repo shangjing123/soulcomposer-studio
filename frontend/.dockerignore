@@ -1,0 +1,6 @@
+node_modules
+.next
+.env
+.env.*
+public/studio/voice-*.m4a
+*.tsbuildinfo

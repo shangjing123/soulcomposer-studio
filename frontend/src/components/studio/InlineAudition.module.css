@@ -1,0 +1,30 @@
+.page {
+  display:grid;
+  min-height:100svh;
+  place-items:center;
+  padding:16px;
+}
+.pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:min(100%,352px);
+  gap:14px;
+  margin:20px auto;
+}
+.pair audio {display:none}
+.pair button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:54px;
+  border:1px solid var(--ink);
+  border-radius:100px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:16px;
+  font-weight:550;
+  touch-action:manipulation;
+}
+.pair button[aria-pressed=true] {background:var(--lilac);color:var(--ink);border-color:transparent}
+.pair button:disabled {background:var(--mist);border-color:var(--line);color:var(--soft)}

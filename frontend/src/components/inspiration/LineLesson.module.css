@@ -1,0 +1,69 @@
+.lesson {
+  min-width:0;
+  color:var(--ink,#181718);
+  margin-top:12px;
+  padding:18px 0 4px;
+  border-top:1px solid var(--rule,#e7e4de);
+  text-align:center;
+  font-size:13px;
+  line-height:1.6;
+  font-variant-numeric:tabular-nums;
+}
+.heading,.controls,.settings div,.paper,.pick>span {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.heading {justify-content:space-between;flex-wrap:wrap}
+.heading h3 {margin:0;font:600 21px/1.4 "Songti SC","STSong",serif}
+.heading span,.message,.settings,.export p,.pick {font-size:12px;color:var(--soft,#65615c)}
+.ticks {display:flex;gap:3px;margin:13px 0}
+.ticks i {flex:1;height:3px;background:#21183218;border-radius:3px}
+.ticks i[data-done=true] {background:#9784d0}
+.ticks i[data-here=true] {background:var(--ink,#171715)}
+.pick {position:relative;display:inline-flex;align-items:center;min-height:40px;min-width:140px;justify-content:center}
+.pick:focus-within {outline:2px solid var(--iris);border-radius:5px}
+.pick select {position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.lesson button {
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:0;
+  border:none;
+  background:transparent;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+}
+.lesson button:disabled {opacity:.3;cursor:default}
+.paper {gap:0;justify-content:space-between;margin:3px 0 17px}
+.paper button:first-child,.paper button:last-child {flex:none;width:36px}
+.paper button:last-child svg {transform:rotate(180deg)}
+.paper button.words {font:600 clamp(19px,4vw,25px)/1.6 "Songti SC","STSong",serif;min-width:0;overflow-wrap:anywhere;letter-spacing:.03em}
+.controls {justify-content:center;flex-wrap:wrap;gap:6px}
+.controls button {padding:0 clamp(8px,3vw,15px);border-radius:26px;border:1px solid #21183220;font-size:13px;white-space:nowrap;background:#ffffffab}
+.controls .record {background:var(--ink,#181718);color:white}
+.lesson .message {margin:12px auto 6px;min-height:20px}
+.lesson details.settings {padding:0;border:0}
+.lesson .settings summary {cursor:pointer;font-size:12px;padding:11px 0;line-height:1.5}
+.settings div {justify-content:center;flex-wrap:wrap;gap:0 12px}
+.settings span {min-width:92px;text-align:left}
+.settings button,.lesson button.link,.lesson .export a {color:var(--iris,#644abb)}
+.export {margin-top:9px;border-top:1px solid var(--rule,#e7e4de);padding:9px 0 0}
+.export audio {display:block;width:100%;max-height:46px}
+.export a {display:inline-block;padding:12px}
+.lesson .export p {margin:0}
+@media(max-width:374px){
+  .controls {gap:4px}
+  .controls button {font-size:12px;padding:0 7px;gap:3px}
+  .paper button:first-child,.paper button:last-child {width:30px}
+}
+.modes{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px auto}
+.modes button,.modes label{display:inline-flex;align-items:center;padding:0 10px;min-height:42px;border:1px solid #24212321;border-radius:26px;cursor:pointer;font-size:13px}
+.modes button:first-child{background:#f1ecfd;color:#573894;border-color:transparent}
+.modes input{width:1px;height:1px;position:absolute;overflow:hidden;opacity:0}
+.modes span{flex-basis:100%}
+.lesson p.privacy{font-size:12px;line-height:1.6;color:var(--soft);margin:8px auto}
+@media(max-width:390px){.modes button,.modes label{padding:0 7px;font-size:12px}}

@@ -1,0 +1,22 @@
+.review {margin:20px auto 9px;padding:20px 0 6px;border-top:1px solid var(--rule);text-align:left;min-width:0;overflow-wrap:anywhere}
+.review header {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.review header h3 {font:600 21px/1.4 "Songti SC","STSong",serif}
+.review small {font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.review p {text-align:left;line-height:1.7;margin:7px 0 12px;color:var(--soft);font-size:13px}
+.scroll {max-height:48dvh;overflow-y:auto;margin:6px 0 14px;scrollbar-width:thin}
+.row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #29212912;padding:9px 0;gap:5px 10px}
+.row[data-playing=true] .lyric {color:#59379d}
+.row button.lyric{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;justify-content:start;gap:10px;text-align:left;font:500 16px/1.6 "Songti SC","STSong",serif;letter-spacing:.015em}
+.row .lyric small {font:12px/1.6 Georgia,serif}
+.row p{grid-column:1/-1;color:#903d25}
+.options {display:flex;padding:2px;border-radius:30px;background:#f2f0eb}
+.options button {min-width:54px;min-height:40px;border-radius:28px;gap:2px;font-size:13px}
+.options button[aria-pressed=true] {background:#25222b;color:white}
+.options button+button[aria-pressed=true] {background:#6247aa}
+.row button.redo,.review button.stop{color:#6346a5;font-size:14px}
+.review button.finish,.finished a {display:flex;gap:8px;justify-content:center;align-items:center;background:#1d1b21;color:white;width:100%;border-radius:26px;min-height:50px;font-size:15px}
+.review button.finish:disabled {opacity:1;background:#efedea;color:#726e68}
+.finished {padding:15px 0 0;display:grid;gap:14px;text-align:center}
+.finished strong{font-size:18px}
+.finished audio{width:100%;max-height:45px}
+@media(max-width:380px){.row button.lyric{font-size:15px;gap:5px}.options button{min-width:48px}}

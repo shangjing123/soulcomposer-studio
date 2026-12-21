@@ -1,0 +1,3217 @@
+{
+  "$defs": {
+    "BandSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "anyOf": [
+            {
+              "pattern": "^[A-G][#b]? (Major|Minor)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "bpm": {
+          "anyOf": [
+            {
+              "maximum": 200,
+              "minimum": 40,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bpm"
+        },
+        "a": {
+          "$ref": "#/$defs/BandTake"
+        },
+        "b": {
+          "$ref": "#/$defs/BandTake"
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "title": "BandSettings",
+      "type": "object"
+    },
+    "BandTake": {
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "items": {
+            "enum": [
+              "acoustic",
+              "electric",
+              "piano",
+              "bass",
+              "drums"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Parts",
+          "type": "array"
+        },
+        "playing": {
+          "enum": [
+            "intimate",
+            "live"
+          ],
+          "title": "Playing",
+          "type": "string"
+        },
+        "performance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PerformanceSettings"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "parts",
+        "playing"
+      ],
+      "title": "BandTake",
+      "type": "object"
+    },
+    "ChangeRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "original": {
+          "maxLength": 42,
+          "minLength": 1,
+          "title": "Original",
+          "type": "string"
+        },
+        "replacement": {
+          "maxLength": 42,
+          "minLength": 1,
+          "title": "Replacement",
+          "type": "string"
+        },
+        "pitches": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Pitches",
+          "type": "array"
+        }
+      },
+      "required": [
+        "original",
+        "replacement",
+        "pitches"
+      ],
+      "title": "ChangeRequest",
+      "type": "object"
+    },
+    "CheckedText": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "chars": {
+          "title": "Chars",
+          "type": "string"
+        },
+        "tones": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Tones",
+          "type": "array"
+        },
+        "rhyme": {
+          "title": "Rhyme",
+          "type": "string"
+        },
+        "risks": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "alternatives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "chars",
+        "tones",
+        "rhyme",
+        "risks",
+        "alternatives"
+      ],
+      "title": "CheckedText",
+      "type": "object"
+    },
+    "DemoPreview": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "audio_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audio Url"
+        },
+        "cover_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cover Url"
+        },
+        "bundle_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bundle Url"
+        }
+      },
+      "required": [
+        "available"
+      ],
+      "title": "DemoPreview",
+      "type": "object"
+    },
+    "ExpandRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "selected_version_id": {
+          "enum": [
+            "ver_a",
+            "ver_b"
+          ],
+          "title": "Selected Version Id",
+          "type": "string"
+        },
+        "selected_title": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Selected Title",
+          "type": "string"
+        },
+        "lyrics_structured": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/LyricSection"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lyrics Structured"
+        },
+        "album_visual_prompt": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Album Visual Prompt"
+        }
+      },
+      "required": [
+        "project_id",
+        "selected_version_id",
+        "selected_title"
+      ],
+      "title": "ExpandRequest",
+      "type": "object"
+    },
+    "ExportRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Revision"
+        },
+        "final_song_title": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Final Song Title",
+          "type": "string"
+        },
+        "artist_name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Artist Name",
+          "type": "string"
+        },
+        "lyricist_name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Lyricist Name",
+          "type": "string"
+        },
+        "composer_credit": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Composer Credit",
+          "type": "string"
+        },
+        "selected_cover_url": {
+          "title": "Selected Cover Url",
+          "type": "string"
+        },
+        "use_human_vocal_master": {
+          "default": true,
+          "title": "Use Human Vocal Master",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project_id",
+        "final_song_title",
+        "artist_name",
+        "lyricist_name",
+        "composer_credit",
+        "selected_cover_url"
+      ],
+      "title": "ExportRequest",
+      "type": "object"
+    },
+    "ExportResult": {
+      "additionalProperties": false,
+      "properties": {
+        "bundle_download_url": {
+          "title": "Bundle Download Url",
+          "type": "string"
+        },
+        "file_size_mb": {
+          "title": "File Size Mb",
+          "type": "number"
+        },
+        "checklist_verified": {
+          "title": "Checklist Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "bundle_download_url",
+        "file_size_mb",
+        "checklist_verified"
+      ],
+      "title": "ExportResult",
+      "type": "object"
+    },
+    "FullTrackAssets": {
+      "additionalProperties": false,
+      "properties": {
+        "version_id": {
+          "enum": [
+            "ver_a",
+            "ver_b"
+          ],
+          "title": "Version Id",
+          "type": "string"
+        },
+        "full_mix_url": {
+          "title": "Full Mix Url",
+          "type": "string"
+        },
+        "guide_vocal_url": {
+          "title": "Guide Vocal Url",
+          "type": "string"
+        },
+        "instrumental_url": {
+          "title": "Instrumental Url",
+          "type": "string"
+        },
+        "duration_sec": {
+          "title": "Duration Sec",
+          "type": "number"
+        },
+        "cover_candidates": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cover Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version_id",
+        "full_mix_url",
+        "guide_vocal_url",
+        "instrumental_url",
+        "duration_sec",
+        "cover_candidates"
+      ],
+      "title": "FullTrackAssets",
+      "type": "object"
+    },
+    "HookDemoVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "version_id": {
+          "enum": [
+            "ver_a",
+            "ver_b"
+          ],
+          "title": "Version Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "hook_audio_url": {
+          "title": "Hook Audio Url",
+          "type": "string"
+        },
+        "duration_sec": {
+          "title": "Duration Sec",
+          "type": "number"
+        },
+        "instrumental": {
+          "default": false,
+          "title": "Instrumental",
+          "type": "boolean"
+        },
+        "arrangement_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "lyria-4",
+                "ace-step",
+                "sample"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arrangement Source"
+        },
+        "lyric_cues": {
+          "items": {
+            "$ref": "#/$defs/HookLyricCue"
+          },
+          "title": "Lyric Cues",
+          "type": "array"
+        },
+        "chords": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Chords",
+          "type": "array"
+        }
+      },
+      "required": [
+        "version_id",
+        "label",
+        "hook_audio_url",
+        "duration_sec"
+      ],
+      "title": "HookDemoVersion",
+      "type": "object"
+    },
+    "HookLyricCue": {
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "title": "Line Id",
+          "type": "string"
+        },
+        "start_sec": {
+          "exclusiveMaximum": 30,
+          "minimum": 0,
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "end_sec": {
+          "exclusiveMinimum": 0,
+          "maximum": 30,
+          "title": "End Sec",
+          "type": "number"
+        },
+        "onsets_sec": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Onsets Sec",
+          "type": "array"
+        }
+      },
+      "required": [
+        "line_id",
+        "start_sec",
+        "end_sec"
+      ],
+      "title": "HookLyricCue",
+      "type": "object"
+    },
+    "HookRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "music_generation_prompt": {
+          "anyOf": [
+            {
+              "maxLength": 3000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Music Generation Prompt"
+        },
+        "chorus_lyrics": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chorus Lyrics"
+        },
+        "humming_audio_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Humming Audio Url"
+        }
+      },
+      "required": [
+        "project_id"
+      ],
+      "title": "HookRequest",
+      "type": "object"
+    },
+    "HummedNote": {
+      "additionalProperties": false,
+      "properties": {
+        "midi": {
+          "maximum": 127,
+          "minimum": 0,
+          "title": "Midi",
+          "type": "integer"
+        },
+        "start_sec": {
+          "exclusiveMaximum": 15,
+          "minimum": 0,
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "end_sec": {
+          "exclusiveMinimum": 0,
+          "maximum": 15,
+          "title": "End Sec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "midi",
+        "start_sec",
+        "end_sec"
+      ],
+      "title": "HummedNote",
+      "type": "object"
+    },
+    "HummingMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_sec": {
+          "maximum": 15,
+          "minimum": 8,
+          "title": "Duration Sec",
+          "type": "number"
+        },
+        "bpm": {
+          "anyOf": [
+            {
+              "maximum": 240,
+              "minimum": 40,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bpm"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "audio_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audio Url"
+        },
+        "median_f0_hz": {
+          "anyOf": [
+            {
+              "maximum": 1600,
+              "minimum": 40,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Median F0 Hz"
+        },
+        "pitch_contour_hz": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 512,
+          "title": "Pitch Contour Hz",
+          "type": "array"
+        },
+        "attack_frames": {
+          "items": {
+            "maximum": 511,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 128,
+          "title": "Attack Frames",
+          "type": "array"
+        },
+        "waveform_peaks": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Waveform Peaks",
+          "type": "array"
+        },
+        "tempo_confidence": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Tempo Confidence",
+          "type": "number"
+        },
+        "analysis_note": {
+          "default": "",
+          "title": "Analysis Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "duration_sec"
+      ],
+      "title": "HummingMetadata",
+      "type": "object"
+    },
+    "InspirationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expression_artist": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Expression Artist",
+          "type": "string"
+        },
+        "timbre_artist": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Timbre Artist",
+          "type": "string"
+        },
+        "genre": {
+          "default": "",
+          "maxLength": 100,
+          "title": "Genre",
+          "type": "string"
+        },
+        "moods": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Moods",
+          "type": "array"
+        },
+        "humming_metadata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HummingMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "band": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BandSettings"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text_fragments": {
+          "default": "",
+          "maxLength": 5000,
+          "title": "Text Fragments",
+          "type": "string"
+        },
+        "reference_title": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Reference Title",
+          "type": "string"
+        }
+      },
+      "title": "InspirationInput",
+      "type": "object"
+    },
+    "LineTiming": {
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "title": "Line Id",
+          "type": "string"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "start_time_sec": {
+          "title": "Start Time Sec",
+          "type": "number"
+        },
+        "end_time_sec": {
+          "title": "End Time Sec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "line_id",
+        "section_id",
+        "start_time_sec",
+        "end_time_sec"
+      ],
+      "title": "LineTiming",
+      "type": "object"
+    },
+    "LineToneProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "title": "Line Id",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/ToneProfile"
+        }
+      },
+      "required": [
+        "line_id",
+        "profile"
+      ],
+      "title": "LineToneProfile",
+      "type": "object"
+    },
+    "ListenRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/ReferenceQuery"
+        },
+        "focus": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Focus",
+          "type": "string"
+        },
+        "instrument": {
+          "enum": [
+            "acoustic",
+            "piano",
+            "electric"
+          ],
+          "title": "Instrument",
+          "type": "string"
+        },
+        "development": {
+          "enum": [
+            "echo",
+            "lift",
+            "answer"
+          ],
+          "title": "Development",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "instrument",
+        "development"
+      ],
+      "title": "ListenRequest",
+      "type": "object"
+    },
+    "LyricAlternative": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "profile": {
+          "$ref": "#/$defs/ToneProfile"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "profile",
+        "reason"
+      ],
+      "title": "LyricAlternative",
+      "type": "object"
+    },
+    "LyricAlternativesResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "title": "Line Id",
+          "type": "string"
+        },
+        "editor_revision": {
+          "title": "Editor Revision",
+          "type": "integer"
+        },
+        "expected_text": {
+          "title": "Expected Text",
+          "type": "string"
+        },
+        "source_profile": {
+          "$ref": "#/$defs/ToneProfile"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/LyricAlternative"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line_id",
+        "editor_revision",
+        "expected_text",
+        "source_profile",
+        "alternatives",
+        "note"
+      ],
+      "title": "LyricAlternativesResponse",
+      "type": "object"
+    },
+    "LyricLine": {
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "title": "Line Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "singing_tip": {
+          "title": "Singing Tip",
+          "type": "string"
+        },
+        "ending_tone_contour": {
+          "enum": [
+            "rising",
+            "falling",
+            "level"
+          ],
+          "title": "Ending Tone Contour",
+          "type": "string"
+        },
+        "is_user_imagery": {
+          "title": "Is User Imagery",
+          "type": "boolean"
+        },
+        "start_time_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Time Sec"
+        },
+        "end_time_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Time Sec"
+        }
+      },
+      "required": [
+        "line_id",
+        "text",
+        "singing_tip",
+        "ending_tone_contour",
+        "is_user_imagery"
+      ],
+      "title": "LyricLine",
+      "type": "object"
+    },
+    "LyricRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "line_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Line Id",
+          "type": "string"
+        },
+        "expected_text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Expected Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_revision",
+        "line_id",
+        "expected_text"
+      ],
+      "title": "LyricRequest",
+      "type": "object"
+    },
+    "LyricSection": {
+      "additionalProperties": false,
+      "properties": {
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "section_type": {
+          "enum": [
+            "Intro",
+            "Verse",
+            "PreChorus",
+            "Chorus",
+            "Bridge",
+            "Outro"
+          ],
+          "title": "Section Type",
+          "type": "string"
+        },
+        "section_label": {
+          "title": "Section Label",
+          "type": "string"
+        },
+        "bars": {
+          "minimum": 1,
+          "title": "Bars",
+          "type": "integer"
+        },
+        "arrangement_note": {
+          "title": "Arrangement Note",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/LyricLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "section_id",
+        "section_type",
+        "section_label",
+        "bars",
+        "arrangement_note",
+        "lines"
+      ],
+      "title": "LyricSection",
+      "type": "object"
+    },
+    "LyricTimingRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "timings": {
+          "items": {
+            "$ref": "#/$defs/TimingInput"
+          },
+          "title": "Timings",
+          "type": "array"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "track": {
+          "anyOf": [
+            {
+              "enum": [
+                "guide",
+                "human"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Track"
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_revision",
+        "timings",
+        "confirmed"
+      ],
+      "title": "LyricTimingRequest",
+      "type": "object"
+    },
+    "MasterMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "sample_rate": {
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "channels": {
+          "title": "Channels",
+          "type": "integer"
+        },
+        "subtype": {
+          "title": "Subtype",
+          "type": "string"
+        },
+        "frames": {
+          "title": "Frames",
+          "type": "integer"
+        },
+        "duration_sec": {
+          "title": "Duration Sec",
+          "type": "number"
+        },
+        "integrated_lufs": {
+          "title": "Integrated Lufs",
+          "type": "number"
+        },
+        "true_peak_dbtp": {
+          "title": "True Peak Dbtp",
+          "type": "number"
+        }
+      },
+      "required": [
+        "sample_rate",
+        "channels",
+        "subtype",
+        "frames",
+        "duration_sec",
+        "integrated_lufs",
+        "true_peak_dbtp"
+      ],
+      "title": "MasterMetrics",
+      "type": "object"
+    },
+    "MelodyPlayback": {
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "enum": [
+            "acoustic",
+            "electric",
+            "piano"
+          ],
+          "title": "Instrument",
+          "type": "string"
+        },
+        "duration_sec": {
+          "maximum": 15,
+          "minimum": 8,
+          "title": "Duration Sec",
+          "type": "number"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/PerformedNote"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "instrument",
+        "duration_sec",
+        "notes"
+      ],
+      "title": "MelodyPlayback",
+      "type": "object"
+    },
+    "MelodyReading": {
+      "additionalProperties": false,
+      "properties": {
+        "quality": {
+          "enum": [
+            "clear",
+            "limited",
+            "insufficient"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/HummedNote"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "phrase": {
+          "items": {
+            "$ref": "#/$defs/PerformedNote"
+          },
+          "title": "Phrase",
+          "type": "array"
+        },
+        "pauses": {
+          "title": "Pauses",
+          "type": "integer"
+        },
+        "pitch_range": {
+          "title": "Pitch Range",
+          "type": "string"
+        },
+        "motion": {
+          "title": "Motion",
+          "type": "string"
+        },
+        "bpm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Bpm"
+        }
+      },
+      "required": [
+        "quality",
+        "notes",
+        "pauses",
+        "pitch_range",
+        "motion",
+        "bpm"
+      ],
+      "title": "MelodyReading",
+      "type": "object"
+    },
+    "MixVocalConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "const": "unreserved_superseded_revision",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        }
+      },
+      "required": [
+        "detail"
+      ],
+      "title": "MixVocalConflict",
+      "type": "object"
+    },
+    "MixVocalOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "pitch_semitones": {
+          "default": 0,
+          "maximum": 6,
+          "minimum": -6,
+          "title": "Pitch Semitones",
+          "type": "integer"
+        },
+        "calibration_source": {
+          "default": "uncalibrated",
+          "enum": [
+            "uncalibrated",
+            "manual",
+            "loopback"
+          ],
+          "title": "Calibration Source",
+          "type": "string"
+        },
+        "calibration_offset_ms": {
+          "default": 0,
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Calibration Offset Ms",
+          "type": "integer"
+        },
+        "record_mode": {
+          "default": "full_song",
+          "enum": [
+            "chorus_30s",
+            "full_song"
+          ],
+          "title": "Record Mode",
+          "type": "string"
+        },
+        "latency_offset_ms": {
+          "default": 0,
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Latency Offset Ms",
+          "type": "integer"
+        },
+        "is_bluetooth_warning_bypassed": {
+          "default": false,
+          "title": "Is Bluetooth Warning Bypassed",
+          "type": "boolean"
+        },
+        "pitch_correction_strength": {
+          "default": 0.35,
+          "maximum": 0.8,
+          "minimum": 0,
+          "title": "Pitch Correction Strength",
+          "type": "number"
+        },
+        "reverb_preset": {
+          "default": "intimate_room",
+          "enum": [
+            "intimate_room",
+            "warm_plate",
+            "concert_hall"
+          ],
+          "title": "Reverb Preset",
+          "type": "string"
+        }
+      },
+      "title": "MixVocalOptions",
+      "type": "object"
+    },
+    "MusicDirection": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BandSettings"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "genre": {
+          "title": "Genre",
+          "type": "string"
+        },
+        "arrangement": {
+          "title": "Arrangement",
+          "type": "string"
+        },
+        "reference_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Title"
+        },
+        "character": {
+          "title": "Character",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "manual",
+            "humming",
+            "preferences"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "motif": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Motif",
+          "type": "array"
+        },
+        "beats": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Beats",
+          "type": "array"
+        },
+        "progression": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Progression",
+          "type": "array"
+        },
+        "instrument": {
+          "title": "Instrument",
+          "type": "string"
+        },
+        "legato": {
+          "default": 0.96,
+          "maximum": 1.12,
+          "minimum": 0.6,
+          "title": "Legato",
+          "type": "number"
+        },
+        "brightness": {
+          "title": "Brightness",
+          "type": "number"
+        },
+        "intensity": {
+          "title": "Intensity",
+          "type": "number"
+        },
+        "swung": {
+          "title": "Swung",
+          "type": "boolean"
+        },
+        "from_humming": {
+          "title": "From Humming",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "genre",
+        "arrangement",
+        "reference_title",
+        "character",
+        "source",
+        "reason",
+        "motif",
+        "beats",
+        "progression",
+        "instrument",
+        "brightness",
+        "intensity",
+        "swung",
+        "from_humming"
+      ],
+      "title": "MusicDirection",
+      "type": "object"
+    },
+    "NeteaseStoryPack": {
+      "additionalProperties": false,
+      "properties": {
+        "pinned_comment": {
+          "title": "Pinned Comment",
+          "type": "string"
+        },
+        "liner_notes": {
+          "title": "Liner Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pinned_comment",
+        "liner_notes"
+      ],
+      "title": "NeteaseStoryPack",
+      "type": "object"
+    },
+    "PerformanceSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "fret_noise": {
+          "title": "Fret Noise",
+          "type": "boolean"
+        },
+        "breathing": {
+          "title": "Breathing",
+          "type": "boolean"
+        },
+        "human_timing": {
+          "title": "Human Timing",
+          "type": "boolean"
+        },
+        "space": {
+          "enum": [
+            "dry",
+            "tavern",
+            "street"
+          ],
+          "title": "Space",
+          "type": "string"
+        },
+        "arc": {
+          "enum": [
+            "restrained",
+            "build",
+            "lift"
+          ],
+          "title": "Arc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fret_noise",
+        "breathing",
+        "human_timing",
+        "space",
+        "arc"
+      ],
+      "title": "PerformanceSettings",
+      "type": "object"
+    },
+    "PerformedNote": {
+      "additionalProperties": false,
+      "properties": {
+        "midi": {
+          "maximum": 127,
+          "minimum": 0,
+          "title": "Midi",
+          "type": "integer"
+        },
+        "start_sec": {
+          "exclusiveMaximum": 15,
+          "minimum": 0,
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "end_sec": {
+          "exclusiveMinimum": 0,
+          "maximum": 15,
+          "title": "End Sec",
+          "type": "number"
+        },
+        "articulation": {
+          "default": "plain",
+          "enum": [
+            "plain",
+            "attack",
+            "legato",
+            "passing",
+            "repeat"
+          ],
+          "title": "Articulation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "midi",
+        "start_sec",
+        "end_sec"
+      ],
+      "title": "PerformedNote",
+      "type": "object"
+    },
+    "PersonaBlueprint": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MusicDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "song_title_candidates": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Song Title Candidates",
+          "type": "array"
+        },
+        "persona_diagnosis": {
+          "$ref": "#/$defs/PersonaDiagnosis"
+        },
+        "anchored_imagery": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Anchored Imagery",
+          "type": "array"
+        },
+        "rhyme_scheme_note": {
+          "title": "Rhyme Scheme Note",
+          "type": "string"
+        },
+        "music_generation_prompt": {
+          "title": "Music Generation Prompt",
+          "type": "string"
+        },
+        "album_visual_prompt": {
+          "title": "Album Visual Prompt",
+          "type": "string"
+        },
+        "netease_story_pack": {
+          "$ref": "#/$defs/NeteaseStoryPack"
+        },
+        "lyrics_structured": {
+          "items": {
+            "$ref": "#/$defs/LyricSection"
+          },
+          "title": "Lyrics Structured",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "song_title_candidates",
+        "persona_diagnosis",
+        "anchored_imagery",
+        "rhyme_scheme_note",
+        "music_generation_prompt",
+        "album_visual_prompt",
+        "netease_story_pack",
+        "lyrics_structured"
+      ],
+      "title": "PersonaBlueprint",
+      "type": "object"
+    },
+    "PersonaDiagnosis": {
+      "additionalProperties": false,
+      "properties": {
+        "persona_tag": {
+          "title": "Persona Tag",
+          "type": "string"
+        },
+        "style_summary": {
+          "title": "Style Summary",
+          "type": "string"
+        },
+        "vocal_coaching_tips": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vocal Coaching Tips",
+          "type": "array"
+        },
+        "recommended_bpm": {
+          "maximum": 240,
+          "minimum": 40,
+          "title": "Recommended Bpm",
+          "type": "number"
+        },
+        "recommended_key": {
+          "title": "Recommended Key",
+          "type": "string"
+        },
+        "vocal_range_hint": {
+          "title": "Vocal Range Hint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "persona_tag",
+        "style_summary",
+        "vocal_coaching_tips",
+        "recommended_bpm",
+        "recommended_key",
+        "vocal_range_hint"
+      ],
+      "title": "PersonaDiagnosis",
+      "type": "object"
+    },
+    "PrepareRecordingRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "pitch_semitones": {
+          "maximum": 6,
+          "minimum": -6,
+          "title": "Pitch Semitones",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_revision",
+        "pitch_semitones"
+      ],
+      "title": "PrepareRecordingRequest",
+      "type": "object"
+    },
+    "ProjectDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "inspiration": {
+          "$ref": "#/$defs/InspirationInput"
+        },
+        "blueprint": {
+          "$ref": "#/$defs/PersonaBlueprint"
+        },
+        "hook_versions": {
+          "items": {
+            "$ref": "#/$defs/HookDemoVersion"
+          },
+          "title": "Hook Versions",
+          "type": "array"
+        },
+        "full_assets": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FullTrackAssets"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "human_master_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Master Url"
+        },
+        "human_instrumental_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Instrumental Url"
+        },
+        "human_recording": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Recording"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "chorus_recording": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Recording"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recording_backing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordingBacking"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recording_window": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordingWindow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "share_card_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Share Card Url"
+        },
+        "lyric_timing_confirmed": {
+          "default": false,
+          "title": "Lyric Timing Confirmed",
+          "type": "boolean"
+        },
+        "lyric_timing_source": {
+          "default": "estimated",
+          "enum": [
+            "manual",
+            "estimated"
+          ],
+          "title": "Lyric Timing Source",
+          "type": "string"
+        },
+        "guide_timeline": {
+          "items": {
+            "$ref": "#/$defs/LineTiming"
+          },
+          "title": "Guide Timeline",
+          "type": "array"
+        },
+        "guide_timing_confirmed": {
+          "default": false,
+          "title": "Guide Timing Confirmed",
+          "type": "boolean"
+        },
+        "guide_timing_source": {
+          "default": "estimated",
+          "enum": [
+            "manual",
+            "estimated"
+          ],
+          "title": "Guide Timing Source",
+          "type": "string"
+        },
+        "active_task": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Task"
+        },
+        "mock_mode": {
+          "title": "Mock Mode",
+          "type": "boolean"
+        },
+        "music_engine": {
+          "anyOf": [
+            {
+              "enum": [
+                "sample",
+                "acestep",
+                "lyria"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Music Engine"
+        },
+        "selected_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Title"
+        },
+        "bundle_download_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bundle Download Url"
+        },
+        "editor_revision": {
+          "default": 0,
+          "title": "Editor Revision",
+          "type": "integer"
+        },
+        "selected_cover_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Cover Url"
+        },
+        "timeline": {
+          "items": {
+            "$ref": "#/$defs/LineTiming"
+          },
+          "title": "Timeline",
+          "type": "array"
+        },
+        "lyric_profiles": {
+          "items": {
+            "$ref": "#/$defs/LineToneProfile"
+          },
+          "title": "Lyric Profiles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "inspiration",
+        "blueprint",
+        "hook_versions",
+        "mock_mode"
+      ],
+      "title": "ProjectDetail",
+      "type": "object"
+    },
+    "Recording": {
+      "additionalProperties": false,
+      "properties": {
+        "start_sec": {
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "duration_sec": {
+          "title": "Duration Sec",
+          "type": "number"
+        },
+        "version_id": {
+          "enum": [
+            "ver_a",
+            "ver_b"
+          ],
+          "title": "Version Id",
+          "type": "string"
+        },
+        "pitch_semitones": {
+          "title": "Pitch Semitones",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "instrumental_url": {
+          "title": "Instrumental Url",
+          "type": "string"
+        },
+        "source_instrumental_url": {
+          "title": "Source Instrumental Url",
+          "type": "string"
+        },
+        "calibration_source": {
+          "enum": [
+            "uncalibrated",
+            "manual",
+            "loopback"
+          ],
+          "title": "Calibration Source",
+          "type": "string"
+        },
+        "calibration_offset_ms": {
+          "title": "Calibration Offset Ms",
+          "type": "integer"
+        },
+        "latency_offset_ms": {
+          "title": "Latency Offset Ms",
+          "type": "integer"
+        },
+        "record_mode": {
+          "enum": [
+            "chorus_30s",
+            "full_song"
+          ],
+          "title": "Record Mode",
+          "type": "string"
+        },
+        "is_bluetooth_warning_bypassed": {
+          "title": "Is Bluetooth Warning Bypassed",
+          "type": "boolean"
+        },
+        "pitch_correction_strength": {
+          "title": "Pitch Correction Strength",
+          "type": "number"
+        },
+        "reverb_preset": {
+          "enum": [
+            "intimate_room",
+            "warm_plate",
+            "concert_hall"
+          ],
+          "title": "Reverb Preset",
+          "type": "string"
+        },
+        "master_url": {
+          "title": "Master Url",
+          "type": "string"
+        },
+        "processed_vocal_url": {
+          "title": "Processed Vocal Url",
+          "type": "string"
+        },
+        "backing_url": {
+          "title": "Backing Url",
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/MasterMetrics"
+        },
+        "processing": {
+          "$ref": "#/$defs/RecordingProcessing"
+        }
+      },
+      "required": [
+        "start_sec",
+        "duration_sec",
+        "version_id",
+        "pitch_semitones",
+        "key",
+        "instrumental_url",
+        "source_instrumental_url",
+        "calibration_source",
+        "calibration_offset_ms",
+        "latency_offset_ms",
+        "record_mode",
+        "is_bluetooth_warning_bypassed",
+        "pitch_correction_strength",
+        "reverb_preset",
+        "master_url",
+        "processed_vocal_url",
+        "backing_url",
+        "metrics",
+        "processing"
+      ],
+      "title": "Recording",
+      "type": "object"
+    },
+    "RecordingBacking": {
+      "additionalProperties": false,
+      "properties": {
+        "version_id": {
+          "enum": [
+            "ver_a",
+            "ver_b"
+          ],
+          "title": "Version Id",
+          "type": "string"
+        },
+        "pitch_semitones": {
+          "title": "Pitch Semitones",
+          "type": "integer"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "instrumental_url": {
+          "title": "Instrumental Url",
+          "type": "string"
+        },
+        "source_instrumental_url": {
+          "title": "Source Instrumental Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version_id",
+        "pitch_semitones",
+        "key",
+        "instrumental_url",
+        "source_instrumental_url"
+      ],
+      "title": "RecordingBacking",
+      "type": "object"
+    },
+    "RecordingProcessing": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "const": "uploaded_recording",
+          "title": "Source",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "chorus_30s",
+            "full_song"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "start_sec": {
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "duration_sec": {
+          "title": "Duration Sec",
+          "type": "number"
+        },
+        "latency_offset_ms": {
+          "title": "Latency Offset Ms",
+          "type": "integer"
+        },
+        "denoise": {
+          "title": "Denoise",
+          "type": "string"
+        },
+        "prop_decrease": {
+          "title": "Prop Decrease",
+          "type": "number"
+        },
+        "pitch_method": {
+          "title": "Pitch Method",
+          "type": "string"
+        },
+        "pitch_correction_status": {
+          "enum": [
+            "bypassed",
+            "no_eligible_notes",
+            "applied"
+          ],
+          "title": "Pitch Correction Status",
+          "type": "string"
+        },
+        "pitch_correction_strength": {
+          "title": "Pitch Correction Strength",
+          "type": "number"
+        },
+        "corrected_regions": {
+          "title": "Corrected Regions",
+          "type": "integer"
+        },
+        "voiced_fraction": {
+          "title": "Voiced Fraction",
+          "type": "number"
+        },
+        "vocal_gain_db": {
+          "title": "Vocal Gain Db",
+          "type": "number"
+        },
+        "vocal_above_backing_db": {
+          "title": "Vocal Above Backing Db",
+          "type": "number"
+        },
+        "isolated_stem_trim_db": {
+          "title": "Isolated Stem Trim Db",
+          "type": "number"
+        },
+        "effects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Effects",
+          "type": "array"
+        },
+        "reverb_preset": {
+          "enum": [
+            "intimate_room",
+            "warm_plate",
+            "concert_hall"
+          ],
+          "title": "Reverb Preset",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "key",
+        "mode",
+        "start_sec",
+        "duration_sec",
+        "latency_offset_ms",
+        "denoise",
+        "prop_decrease",
+        "pitch_method",
+        "pitch_correction_status",
+        "pitch_correction_strength",
+        "corrected_regions",
+        "voiced_fraction",
+        "vocal_gain_db",
+        "vocal_above_backing_db",
+        "isolated_stem_trim_db",
+        "effects",
+        "reverb_preset"
+      ],
+      "title": "RecordingProcessing",
+      "type": "object"
+    },
+    "RecordingSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "start_sec": {
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "duration_sec": {
+          "title": "Duration Sec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_sec",
+        "duration_sec"
+      ],
+      "title": "RecordingSpan",
+      "type": "object"
+    },
+    "RecordingWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "full_song": {
+          "$ref": "#/$defs/RecordingSpan"
+        },
+        "chorus_30s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecordingSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "full_song",
+        "chorus_30s"
+      ],
+      "title": "RecordingWindow",
+      "type": "object"
+    },
+    "RedrawCoverRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "theme": {
+          "enum": [
+            "amber-night",
+            "blue-rain",
+            "sepia-road"
+          ],
+          "title": "Theme",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_revision",
+        "theme"
+      ],
+      "title": "RedrawCoverRequest",
+      "type": "object"
+    },
+    "ReferenceOption": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "character": {
+          "title": "Character",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "character"
+      ],
+      "title": "ReferenceOption",
+      "type": "object"
+    },
+    "ReferenceOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "artist": {
+          "title": "Artist",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/ReferenceOption"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "suggested": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Suggested"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "analysis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MelodyReading"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StyleProfile"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "comparison": {
+          "default": "not_configured",
+          "enum": [
+            "not_configured",
+            "insufficient",
+            "no_match",
+            "possible_match",
+            "unavailable"
+          ],
+          "title": "Comparison",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artist",
+        "options",
+        "suggested",
+        "reason"
+      ],
+      "title": "ReferenceOptions",
+      "type": "object"
+    },
+    "ReferenceQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "expression_artist": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Expression Artist",
+          "type": "string"
+        },
+        "timbre_artist": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Timbre Artist",
+          "type": "string"
+        },
+        "genre": {
+          "default": "",
+          "maxLength": 100,
+          "title": "Genre",
+          "type": "string"
+        },
+        "moods": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Moods",
+          "type": "array"
+        },
+        "humming_metadata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HummingMetadata"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ReferenceQuery",
+      "type": "object"
+    },
+    "ReplaceLyricRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "line_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Line Id",
+          "type": "string"
+        },
+        "expected_text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Expected Text",
+          "type": "string"
+        },
+        "replacement_text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Replacement Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_revision",
+        "line_id",
+        "expected_text",
+        "replacement_text"
+      ],
+      "title": "ReplaceLyricRequest",
+      "type": "object"
+    },
+    "ScoreNote": {
+      "additionalProperties": false,
+      "description": "Only composed notes can live beyond the 15-second microphone clock.",
+      "properties": {
+        "midi": {
+          "maximum": 78,
+          "minimum": 42,
+          "title": "Midi",
+          "type": "integer"
+        },
+        "start_sec": {
+          "exclusiveMaximum": 50,
+          "minimum": 0,
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "end_sec": {
+          "exclusiveMinimum": 0,
+          "maximum": 50,
+          "title": "End Sec",
+          "type": "number"
+        },
+        "articulation": {
+          "default": "plain",
+          "enum": [
+            "plain",
+            "attack",
+            "legato",
+            "passing",
+            "repeat"
+          ],
+          "title": "Articulation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "midi",
+        "start_sec",
+        "end_sec"
+      ],
+      "title": "ScoreNote",
+      "type": "object"
+    },
+    "SelectCoverRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "selected_cover_url": {
+          "maxLength": 500,
+          "title": "Selected Cover Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_revision",
+        "selected_cover_url"
+      ],
+      "title": "SelectCoverRequest",
+      "type": "object"
+    },
+    "SongLine": {
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "enum": [
+            "verse",
+            "chorus"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "chord": {
+          "title": "Chord",
+          "type": "string"
+        },
+        "start_sec": {
+          "exclusiveMaximum": 50,
+          "minimum": 0,
+          "title": "Start Sec",
+          "type": "number"
+        },
+        "end_sec": {
+          "exclusiveMinimum": 0,
+          "maximum": 50,
+          "title": "End Sec",
+          "type": "number"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/ScoreNote"
+          },
+          "maxItems": 10,
+          "minItems": 5,
+          "title": "Notes",
+          "type": "array"
+        },
+        "slots": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 9,
+          "minItems": 5,
+          "title": "Slots",
+          "type": "array"
+        },
+        "pitches": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 5,
+          "title": "Pitches",
+          "type": "array"
+        }
+      },
+      "required": [
+        "section",
+        "chord",
+        "start_sec",
+        "end_sec",
+        "notes",
+        "slots",
+        "pitches"
+      ],
+      "title": "SongLine",
+      "type": "object"
+    },
+    "SongPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "bpm": {
+          "maximum": 124,
+          "minimum": 60,
+          "title": "Bpm",
+          "type": "integer"
+        },
+        "meter": {
+          "title": "Meter",
+          "type": "string"
+        },
+        "groove": {
+          "title": "Groove",
+          "type": "string"
+        },
+        "progression": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "title": "Progression",
+          "type": "array"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/SongLine"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "title": "Lines",
+          "type": "array"
+        },
+        "duration_sec": {
+          "maximum": 50,
+          "minimum": 20,
+          "title": "Duration Sec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "key",
+        "bpm",
+        "meter",
+        "groove",
+        "progression",
+        "lines",
+        "duration_sec"
+      ],
+      "title": "SongPlan",
+      "type": "object"
+    },
+    "SongRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/ReferenceQuery"
+        },
+        "focus": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Focus",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "story",
+            "original"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "story": {
+          "maxLength": 600,
+          "minLength": 2,
+          "title": "Story",
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "local",
+            "gemini"
+          ],
+          "title": "Engine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "mode",
+        "story",
+        "engine"
+      ],
+      "title": "SongRequest",
+      "type": "object"
+    },
+    "SongSketch": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "plan": {
+          "$ref": "#/$defs/SongPlan"
+        },
+        "lyrics": {
+          "items": {
+            "$ref": "#/$defs/SungLine"
+          },
+          "title": "Lyrics",
+          "type": "array"
+        },
+        "development": {
+          "enum": [
+            "echo",
+            "lift",
+            "answer"
+          ],
+          "title": "Development",
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "local",
+            "gemini"
+          ],
+          "title": "Engine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "plan",
+        "lyrics",
+        "development",
+        "engine"
+      ],
+      "title": "SongSketch",
+      "type": "object"
+    },
+    "StyleProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "delivery": {
+          "title": "Delivery",
+          "type": "string"
+        },
+        "color": {
+          "title": "Color",
+          "type": "string"
+        },
+        "arrangement": {
+          "title": "Arrangement",
+          "type": "string"
+        },
+        "writing": {
+          "title": "Writing",
+          "type": "string"
+        },
+        "references": {
+          "title": "References",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "delivery",
+        "color",
+        "arrangement",
+        "writing",
+        "references"
+      ],
+      "title": "StyleProfile",
+      "type": "object"
+    },
+    "SuggestTimingRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "pattern": "^proj_[0-9a-f]{32}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "expected_revision": {
+          "minimum": 0,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "track": {
+          "enum": [
+            "guide",
+            "human"
+          ],
+          "title": "Track",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "expected_revision",
+        "track"
+      ],
+      "title": "SuggestTimingRequest",
+      "type": "object"
+    },
+    "SuggestedTiming": {
+      "additionalProperties": false,
+      "properties": {
+        "timings": {
+          "items": {
+            "$ref": "#/$defs/TimingInput"
+          },
+          "title": "Timings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "timings"
+      ],
+      "title": "SuggestedTiming",
+      "type": "object"
+    },
+    "SungLine": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "chars": {
+          "title": "Chars",
+          "type": "string"
+        },
+        "tones": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Tones",
+          "type": "array"
+        },
+        "rhyme": {
+          "title": "Rhyme",
+          "type": "string"
+        },
+        "risks": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "alternatives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "slots": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Slots",
+          "type": "array"
+        },
+        "pitches": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Pitches",
+          "type": "array"
+        },
+        "held": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Held",
+          "type": "array"
+        },
+        "original": {
+          "title": "Original",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "chars",
+        "tones",
+        "rhyme",
+        "risks",
+        "alternatives",
+        "slots",
+        "pitches",
+        "held",
+        "original"
+      ],
+      "title": "SungLine",
+      "type": "object"
+    },
+    "TaskReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "title": "TaskReceipt",
+      "type": "object"
+    },
+    "TaskState": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "hooks",
+            "expand",
+            "covers",
+            "prepare_recording",
+            "mix_vocal"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "progress": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Progress",
+          "type": "integer"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        }
+      },
+      "required": [
+        "task_id",
+        "project_id",
+        "kind",
+        "status",
+        "progress"
+      ],
+      "title": "TaskState",
+      "type": "object"
+    },
+    "TimingInput": {
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Line Id",
+          "type": "string"
+        },
+        "start_sec": {
+          "minimum": 0,
+          "title": "Start Sec",
+          "type": "number"
+        }
+      },
+      "required": [
+        "line_id",
+        "start_sec"
+      ],
+      "title": "TimingInput",
+      "type": "object"
+    },
+    "ToneProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "char_count": {
+          "title": "Char Count",
+          "type": "integer"
+        },
+        "tones": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Tones",
+          "type": "array"
+        },
+        "syllables": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Syllables",
+          "type": "array"
+        },
+        "rhyme_final": {
+          "title": "Rhyme Final",
+          "type": "string"
+        },
+        "ending_tone_contour": {
+          "enum": [
+            "rising",
+            "falling",
+            "level"
+          ],
+          "title": "Ending Tone Contour",
+          "type": "string"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "char_count",
+        "tones",
+        "syllables",
+        "rhyme_final",
+        "ending_tone_contour",
+        "supported",
+        "note"
+      ],
+      "title": "ToneProfile",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/SongSketch"
+    },
+    {
+      "$ref": "#/$defs/SongRequest"
+    },
+    {
+      "$ref": "#/$defs/ListenRequest"
+    },
+    {
+      "$ref": "#/$defs/ChangeRequest"
+    },
+    {
+      "$ref": "#/$defs/CheckedText"
+    },
+    {
+      "$ref": "#/$defs/MelodyPlayback"
+    },
+    {
+      "$ref": "#/$defs/ReferenceOptions"
+    },
+    {
+      "$ref": "#/$defs/SuggestTimingRequest"
+    },
+    {
+      "$ref": "#/$defs/SuggestedTiming"
+    },
+    {
+      "$ref": "#/$defs/PersonaBlueprint"
+    },
+    {
+      "$ref": "#/$defs/HookDemoVersion"
+    },
+    {
+      "$ref": "#/$defs/FullTrackAssets"
+    },
+    {
+      "$ref": "#/$defs/TaskReceipt"
+    },
+    {
+      "$ref": "#/$defs/TaskState"
+    },
+    {
+      "$ref": "#/$defs/ExportResult"
+    },
+    {
+      "$ref": "#/$defs/DemoPreview"
+    },
+    {
+      "$ref": "#/$defs/InspirationInput"
+    },
+    {
+      "$ref": "#/$defs/HookRequest"
+    },
+    {
+      "$ref": "#/$defs/ExpandRequest"
+    },
+    {
+      "$ref": "#/$defs/ExportRequest"
+    },
+    {
+      "$ref": "#/$defs/MixVocalOptions"
+    },
+    {
+      "$ref": "#/$defs/ProjectDetail"
+    },
+    {
+      "$ref": "#/$defs/LyricRequest"
+    },
+    {
+      "$ref": "#/$defs/ReplaceLyricRequest"
+    },
+    {
+      "$ref": "#/$defs/LyricAlternativesResponse"
+    },
+    {
+      "$ref": "#/$defs/SelectCoverRequest"
+    },
+    {
+      "$ref": "#/$defs/RedrawCoverRequest"
+    },
+    {
+      "$ref": "#/$defs/LyricTimingRequest"
+    },
+    {
+      "$ref": "#/$defs/MixVocalConflict"
+    },
+    {
+      "$ref": "#/$defs/PrepareRecordingRequest"
+    }
+  ]
+}

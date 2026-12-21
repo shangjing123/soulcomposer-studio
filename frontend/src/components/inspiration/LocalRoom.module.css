@@ -1,0 +1,49 @@
+.wrap{max-width:760px;margin:0 auto;padding:24px clamp(13px,4vw,25px) 80px}
+.brand,.brand span{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-size:16px;letter-spacing:.06em;padding-bottom:18px;border-bottom:1px solid #26211b1c}
+.brand small{color:var(--soft);font-size:12px}
+section.library{margin:20px auto 0;scroll-margin-top:12px;max-width:720px}
+.library .open{font-size:14px;color:#61429c;padding:0 4px}
+.library h2{line-height:1.4}
+.library .description{font-size:14px;line-height:1.6;margin:6px 0 17px;color:var(--soft)}
+.list{background:#fffefa;border-radius:24px;border:1px solid #29252318;padding:0 16px}
+.list button{width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) 20px;gap:15px;text-align:left;padding:19px 0;border-bottom:1px solid #30213112}
+.list button:last-child{border:0}
+.list button:active{opacity:.72}
+.list button strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:600 18px/1.55 "Songti SC","STSong",serif}
+.list button small{display:block;color:var(--soft);font-size:12px;line-height:1.7;margin-top:5px;font-variant-numeric:tabular-nums}
+.list i{display:grid;place-items:center;border-radius:50%;width:54px;aspect-ratio:1;background:repeating-radial-gradient(#fff1 0px 1px,transparent 1px 3px),conic-gradient(#1a1620,#525056,#161317,#3c3640,#171419);box-shadow:0 3px 6px #251e3022}
+.list i b{border-radius:50%;background:#dcd0ff;width:23px;height:23px;text-align:center;font:600 12px/23px Georgia;color:#272020}
+.list i[data-take=B] b{background:#f0cea8}
+.identity{width:min(100%,1090px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:14px;color:var(--soft);min-height:44px;padding:0 12px}
+.identity button{min-height:44px;color:#634b8c;flex-shrink:0}
+.login{width:min(92%,415px);margin:clamp(40px,10vh,100px) auto;display:grid;gap:16px}
+.login h1{font:600 32px/1.4 "Songti SC","STSong",serif;letter-spacing:.04em}
+.login p{font-size:14px;color:#625f63;line-height:1.8}
+.login [role=alert]{color:#9c3e26}
+.login label,.edit label{display:grid;gap:8px;font-size:13px;min-width:0}
+.login input,.edit :is(input,textarea){border:1px solid #332b331e;border-radius:14px;background:#fff;width:100%;padding:13px;font-size:16px;line-height:1.55;min-width:0;color:#242026}
+.login button{min-height:46px;color:#5f479b;font-size:14px}
+.login button[type=submit]{background:#201d25;color:white;min-height:51px;border-radius:30px;font-size:16px;margin-top:7px}
+.catalog{display:grid;gap:20px}
+.album{min-width:0;background:#fffefa;border:1px solid #2721231a;border-radius:22px;padding:18px 17px}
+.album>small{display:flex;align-items:center;justify-content:space-between;font-size:12px;line-height:1.6;color:var(--soft)}
+.album h3{font:600 21px/1.55 "Songti SC","STSong",serif;margin:6px 0 9px;overflow-wrap:anywhere}
+.edition{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
+.edition summary{font-size:14px;line-height:2;cursor:pointer}
+.edition p{font-size:13px;line-height:1.75;color:var(--soft);margin:5px 0 8px;overflow-wrap:anywhere}
+.album .list{border-radius:0;border:0;background:none;padding:0}
+.album .list .song{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;border-bottom:1px solid #271b2d0d}
+.song button:first-child{flex:1;justify-content:start;display:flex;padding:10px 0;border:0}
+.song button:last-child{color:#65459f;padding:10px 0;width:auto;display:flex;font-size:14px;border:0;gap:4px}
+.song button strong{font-size:16px}
+.song button small{margin-top:2px}
+.song i{width:46px;flex:none}
+.edition audio{width:100%;height:42px;margin:8px 0}
+.library .edit summary{color:#604492;font-size:14px;padding:8px 0}
+.edit form{display:grid;gap:12px;padding-top:7px}
+.edit form>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.edit form button{background:#242029;color:white;border-radius:24px;font-size:14px;min-height:46px;padding:0 12px}
+.edit form button[type=button]{background:#eee9f6;color:#59388f}
+.edit p[role=status]{color:#59388f}
+@media(max-width:390px){.song button:first-child{gap:10px}.album{padding:15px 12px}}

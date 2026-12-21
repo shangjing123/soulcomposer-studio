@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3ff">
+  <meta name="description" content="声律工坊是一款在电脑上运行的中文歌曲创作与录唱工作台。试听《雨夜末班车》的两版配器，看看怎样从哼唱开始，录下一首自己的歌。">
+  <meta property="og:title" content="声律工坊 · SoulComposer Studio">
+  <meta property="og:description" content="同一段副歌，听木吉他轻奏和乐队现场两种编曲。">
+  <meta property="og:image" content="https://shangjing123.github.io/soulcomposer-studio/assets/studio.png">
+  <title>声律工坊 · SoulComposer Studio</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="assets/peaks.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="36">声律工坊</a>
+    <nav aria-label="主导航">
+      <a href="#tour">创作流程</a>
+      <a href="#install">本地安装</a>
+      <a class="github" href="https://github.com/shangjing123/soulcomposer-studio">GitHub <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="story">
+        <span class="signature" lang="en">SoulComposer Studio</span>
+        <h1 id="title">把一段哼唱，<br>写成一首歌。</h1>
+        <p>录下脑海里的旋律，听同一段副歌的两种编曲。选出想唱的那版，在自己的电脑上录唱、混音，配上歌词和封面。</p>
+        <a class="primary" href="#install">安装声律工坊 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg></a>
+      </div>
+      <div class="deck" id="listen" role="region" aria-label="雨夜末班车，双版本试听">
+        <div class="record" aria-hidden="true">
+          <div class="vinyl"><i></i></div>
+          <div class="sleeve">
+            <span lang="en">The Last Bus</span><strong>雨夜末班车</strong>
+            <small>声律工坊</small>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="versions" role="group" aria-label="切换编曲版本">
+            <button type="button" data-side="a" aria-pressed="true"><i>A</i> 木吉他轻奏</button>
+            <button type="button" data-side="b" aria-pressed="false"><i>B</i> 乐队现场</button>
+          </div>
+          <div class="player">
+            <button id="play" type="button" aria-label="播放副歌"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4 21 12 7 20Z"/><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+            <div class="scrub">
+              <div class="bars" aria-hidden="true"></div>
+              <input id="seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="试听进度，单位秒">
+            </div>
+            <span class="time"><span id="elapsed">0:00</span> / 0:30</span>
+          </div>
+          <p class="hint" role="status">点击播放，随时切换 A / B 对比同一段旋律。</p>
+          <audio id="a" src="assets/a.m4a" preload="metadata"></audio>
+          <audio id="b" src="assets/b.m4a" preload="metadata"></audio>
+          <noscript><a href="assets/a.m4a">试听木吉他</a> · <a href="assets/b.m4a">试听乐队</a></noscript>
+        </div>
+      </div>
+    </section>
+    <section id="tour" class="tour">
+      <div class="wrap split">
+        <div class="guide">
+          <h2>在工作台里写歌</h2>
+          <div class="steps">
+            <details open name="steps" data-preview="studio">
+              <summary>录下灵感</summary>
+              <p>哼 8 到 15 秒，再选一种曲风。也可以写下一个场景，或从三首示例里选一首试试。</p>
+            </details>
+            <details name="steps" data-preview="arrange">
+              <summary>试听两版副歌</summary>
+              <p>给 A 版留一把木吉他，让 B 版加上贝斯和鼓。来回听这 30 秒，选一版展开成全曲。</p>
+            </details>
+            <details name="steps" data-preview="mix">
+              <summary>跟唱、补录和导出</summary>
+              <p>调到舒服的音域，沿着歌词录唱。唱错一句可以单独补录。核对时间和署名后，下载包含母带、伴奏和封面的六件套。</p>
+            </details>
+          </div>
+        </div>
+        <figure>
+          <img id="preview" src="assets/studio.png" width="1440" height="900" loading="lazy" alt="本地工作台的灵感采集首页">
+          <figcaption>本地工作台截图 <a id="full" href="assets/studio.png" target="_blank" rel="noopener">查看大图 ↗</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="install" class="wrap setup">
+      <div>
+        <h2>在电脑上开始创作</h2>
+        <p>准备 Python 3.12、Node.js 20.9 以上版本和 pnpm，在 macOS 或 Linux 终端运行以下命令。启动后打开 <a href="http://localhost:3000">localhost:3000</a>。</p>
+        <p>本地采样无需密钥。要用云端服务，请按<a href="https://github.com/shangjing123/soulcomposer-studio#api-keys">配置说明</a>在电脑上的 <code>backend/.env</code> 填写 API Key。云端调用可能收费。</p>
+      </div>
+      <div class="terminal">
+        <button type="button" id="copy">复制命令</button>
+        <pre tabindex="0"><code id="commands">git clone https://github.com/shangjing123/soulcomposer-studio.git
+cd soulcomposer-studio
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+pnpm --dir frontend install --frozen-lockfile
+bash scripts/dev.sh</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>声律工坊 · SoulComposer Studio</span>
+    <a href="https://github.com/shangjing123/soulcomposer-studio/issues">反馈问题</a>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const openHookPage = require('./offline-hook-page.cjs');
+
+test('only two native buttons, first take plays while the other arrives, no generation or navigation',async t=>{
+  const {page,action,errors,posts,state} = await openHookPage(t,'acestep','partial',{buttonsOnly:true});
+  const url=page.url();
+  const group=page.getByRole('group',{name:'副歌试听'});
+  await group.waitFor();
+  assert.deepEqual(await group.locator('button').allTextContents(),['试听 A','试听 B']);
+  assert.equal(await page.locator('dialog[open],iframe,video').count(),0);
+  assert.equal(await group.locator('a,canvas,img,audio[controls],input').count(),0);
+  assert.ok(await action('试听 A').isDisabled());
+  await action('试听 B').click();
+  const b=page.getByLabel('副歌音频 B',{exact:true});
+  await page.waitForFunction(()=>document.querySelector('[aria-label="副歌音频 B"]').currentTime>.1);
+  state.phase='complete';
+  await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.innerText==="试听 A" && !b.disabled));
+  assert.ok(await b.evaluate(el=>!el.paused));
+  await b.evaluate(el=>{el.currentTime=13});
+  await action('试听 A').click();
+  await action('暂停 A').waitFor();
+  assert.ok(await b.evaluate(el=>el.paused));
+  assert.ok(await page.getByLabel('副歌音频 A',{exact:true}).evaluate(el=>!el.paused && el.currentTime>=13));
+  await action('暂停 A').click();
+  await action('试听 A').waitFor();
+  assert.ok(await group.locator('audio').evaluateAll(nodes=>nodes.every(el=>el.paused)));
+  assert.equal(page.url(),url);
+  assert.equal(page.context().pages().length,1);
+  assert.deepEqual(posts,[]);
+  assert.deepEqual(errors,[]);
+});

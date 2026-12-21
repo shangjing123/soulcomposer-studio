@@ -1,0 +1,41 @@
+async page => {
+  if ((await (await page.request.get('http://127.0.0.1:3000/api/v1/health')).json()).mock_mode !== true)
+    throw Error('验收脚本只允许在 Mock 模式运行，已停止。');
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const errors = []; page.on('pageerror', error => errors.push(error.message));
+  await page.goto('http://127.0.0.1:3000/');
+  await page.getByRole('button',{name:'参考歌手',exact:true}).click();
+  await page.getByLabel('我平时擅长唱谁的歌').fill('李宗盛');
+  await page.getByLabel('我的嗓音更接近谁').fill('莫文蔚');
+  assert(await page.locator('.creation-bar button').isDisabled(), 'Two artist fields count as one category');
+  await page.getByRole('button',{name:'完成',exact:true}).click();
+  await page.getByRole('button',{name:'曲风情绪',exact:true}).click();
+  await page.getByRole('button',{name:'城市民谣',exact:true}).click();
+  await page.getByRole('button',{name:'完成',exact:true}).click();
+  assert(await page.locator('.creation-bar button').isEnabled(), 'Second category must enable creation');
+  await page.locator('.creation-bar button').click();
+  await page.getByRole('button',{name:'选择版本 B'}).waitFor();
+  await page.getByRole('button',{name:'播放试听版本 A',exact:true}).click();
+  await page.waitForFunction(() => document.querySelectorAll('.hook-dialog audio')[0].currentTime > .3);
+  await page.getByRole('button',{name:'播放试听版本 B',exact:true}).click();
+  await page.waitForFunction(() => document.querySelectorAll('.hook-dialog audio')[1].currentTime > .3);
+  const states=await page.locator('.hook-dialog audio').evaluateAll(nodes=>nodes.map(e=>({duration:e.duration,paused:e.paused,time:e.currentTime})));
+  assert(states[0].duration===30 && states[1].duration===30 && states[0].paused && !states[1].paused,'Two real 30s hooks must play exclusively');
+  await page.getByRole('button',{name:'选择版本 B'}).click();
+  await page.keyboard.press('Escape');
+  assert(await page.locator('.hook-dialog audio').evaluateAll(nodes=>nodes.every(e=>e.paused)),'Closing dialog must pause audio');
+  await page.getByRole('button',{name:'回听上一版 →'}).click();
+  await page.getByRole('button',{name:'就用这版，展开完整歌曲'}).click();
+  await page.waitForURL('**/studio/**',{timeout:120000});
+  await page.getByText('来自版本 B',{exact:false}).waitFor();
+  await page.waitForFunction(() => document.querySelector('[aria-label="导唱波形"]')?.dataset.ready==='true');
+  assert(await page.getByLabel('播放位置',{exact:true}).getAttribute('max')==='180','Full song must be 180 seconds');
+  assert(await page.locator('.studio-cover').evaluate(e=>e.naturalWidth===3000 && e.naturalHeight===3000),'Cover must actually be 3000 square');
+  await page.reload();
+  await page.getByText('来自版本 B',{exact:false}).waitFor();
+  await page.getByRole('button',{name:'选择封面 2'}).click();
+  await page.waitForFunction(()=>document.querySelector('[aria-label="选择封面 2"]').getAttribute('aria-pressed')==='true');
+  assert(errors.length===0,`Runtime errors: ${errors.join(',')}`);
+  await page.screenshot({path:'output/playwright/phase2-final-result.png',fullPage:true});
+  return {coreFlowPassed:true};
+}
